@@ -105,3 +105,81 @@ class Certificate(Base):
         "UserCertification", back_populates="certificates"
     )
 
+class KnowledgeDocument(Base):
+    __tablename__ = "knowledge_documents"
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    # NULL user_id means shared platform knowledge.
+    # A non-NULL user_id means private student knowledge.
+    user_id = Column(
+        Integer,
+        ForeignKey("users.id"),
+        nullable=True,
+        index=True
+    )
+
+    title = Column(String(255), nullable=False)
+    source_type = Column(String(50), nullable=False)
+    source_url = Column(Text)
+
+    verification_status = Column(
+        String(50),
+        default="not_independently_verified",
+        nullable=False
+    )
+
+    created_at = Column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc)
+    )
+
+    chunks = relationship(
+        "KnowledgeChunk",
+        back_populates="document",
+        cascade="all, delete-orphan"
+    )
+
+
+class KnowledgeChunk(Base):
+    __tablename__ = "knowledge_chunks"
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    document_id = Column(
+        Integer,
+        ForeignKey("knowledge_documents.id"),
+        nullable=False,
+        index=True
+    )
+
+    chunk_index = Column(Integer, nullable=False)
+    content = Column(Text, nullable=False)
+
+    # Embeddings are stored as JSON-encoded numerical vectors.
+    embedding = Column(Text, nullable=False)
+
+    embedding_model = Column(
+        String(100),
+        default="all-minilm",
+        nullable=False
+    )
+
+    created_at = Column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc)
+    )
+
+    __table_args__ = (
+        UniqueConstraint(
+            "document_id",
+            "chunk_index",
+            name="uq_document_chunk"
+        ),
+    )
+
+    document = relationship(
+        "KnowledgeDocument",
+        back_populates="chunks"
+    )
+    
