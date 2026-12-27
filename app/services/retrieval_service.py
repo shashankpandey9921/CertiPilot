@@ -3,7 +3,7 @@ import json
 
 from sqlalchemy.orm import Session
 
-from app.database.models import KnowledgeDocument, KnowledgeChunk
+from app.database.models import User, KnowledgeDocument, KnowledgeChunk
 from app.services.embedding_service import generate_embedding
 from app.services.similarity_service import cosine_similarity
 
@@ -48,7 +48,8 @@ def retrieve_relevant_chunks(
         or not 0 <= min_similarity <= 1
     ):
         return False, "Minimum similarity must be between 0 and 1."
-
+    if database.get(User, user_id) is None:
+        return False, "User does not exist."
     try:
         # Generate embedding for the student's question.
         query_vector = generate_embedding(query.strip())

@@ -58,6 +58,9 @@ def store_knowledge_document(
     if verification_status not in ALLOWED_VERIFICATION_STATUSES:
         return False, "Invalid verification status."
 
+    if verification_status == "independently_verified":
+        return False, "Only authorized verification processes can verify documents."
+
     if user_id is not None:
         if (
             not isinstance(user_id, int)

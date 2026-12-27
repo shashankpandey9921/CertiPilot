@@ -1,7 +1,7 @@
 
 from app.services.retrieval_service import retrieve_relevant_chunks
 from app.services.ai_assistant_service import generate_ai_response
-
+from app.database.models import User
 
 MAX_CONTEXT_CHUNKS = 5
 MAX_CONTEXT_LENGTH = 12000
@@ -38,7 +38,11 @@ def answer_with_knowledge_base(
         or not 1 <= top_k <= MAX_CONTEXT_CHUNKS
     ):
         return False, "top_k must be between 1 and 5."
+    if database is None:
+        return False, "Database session is required."
 
+    if database.get(User, user_id) is None:
+        return False, "User does not exist."
     success, retrieved_chunks = retrieve_relevant_chunks(
         database=database,
         user_id=user_id,

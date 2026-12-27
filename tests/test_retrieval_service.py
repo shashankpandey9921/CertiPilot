@@ -277,3 +277,29 @@ def test_reject_invalid_inputs(
     assert success is False
     assert isinstance(message, str)
 
+def test_reject_nonexistent_user(
+    database, mock_retrieval
+):
+    success, message = retrieve_relevant_chunks(
+        database,
+        999,
+        "Python learning",
+    )
+
+    assert success is False
+    assert "user" in message.lower()
+
+
+@pytest.mark.parametrize("user_id", [True, False])
+def test_reject_boolean_user_id(
+    database, mock_retrieval, user_id
+):
+    success, message = retrieve_relevant_chunks(
+        database,
+        user_id,
+        "Python learning",
+    )
+
+    assert success is False
+    assert "user" in message.lower()
+    

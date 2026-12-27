@@ -1,5 +1,6 @@
 
 import pytest
+import pymupdf
 
 from pathlib import Path
 from datetime import date
@@ -98,7 +99,14 @@ def storage_directory(monkeypatch, tmp_path):
 
 @pytest.fixture
 def pdf_bytes():
-    return b"%PDF-1.4\nTest certificate content"
+    document = pymupdf.open()
+    page = document.new_page()
+    page.insert_text((72, 72), "Test certificate")
+
+    content = document.tobytes()
+    document.close()
+
+    return content
 
 
 def test_add_certificate_success(
@@ -371,3 +379,69 @@ def test_database_failure_removes_uploaded_file(
 
     assert list(storage_directory.iterdir()) == []
 
+def test_student_cannot_delete_another_students_certificate(
+    database,
+    storage_directory,
+    pdf_bytes,
+    second_student,
+):
+    record = database.query(UserCertification).first()
+
+    certificate = vault.add_certificate(
+        database,
+        record.user_id,
+        record.id,
+        "Python Certificate",
+        "Test Academy",
+        pdf_bytes,
+    )
+
+    result = vault.delete_certificate(
+        database,
+        second_student.id,
+        certificate.id,
+    )
+
+    assert result is False
+
+    # Original owner must still have access.
+    assert vault.get_certificate_by_id(
+        database,
+        record.user_id,
+        certificate.id,
+    ) is not None
+
+
+def test_certificate_owner_matches_learning_record_owner(
+    database,
+    storage_directory,
+    pdf_bytes,
+):
+    record = database.query(UserCertification).first()
+
+    certificate = vault.add_certificate(
+        database,
+        record.user_id,
+        record.id,
+        "Python Certificate",
+        "Test Academy",
+        pdf_bytes,
+    )
+
+    assert certificate.user_id == record.user_id
+    assert certificate.user_certification_id == record.id
+
+def test_reject_corrupted_pdf(database, storage_directory):
+    record = database.query(UserCertification).first()
+
+    corrupted_pdf = b"%PDF-1.4\nThis is not a valid PDF document."
+
+    with pytest.raises(ValueError):
+        vault.add_certificate(
+            database,
+            record.user_id,
+            record.id,
+            "Python Certificate",
+            "Test Academy",
+            corrupted_pdf,
+        )    

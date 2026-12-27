@@ -189,3 +189,59 @@ def test_remove_learning_record(database, sample_data):
 
     assert success is True
     assert len(get_learning_records(database, user1.id)) == 0
+
+def test_prevent_cross_student_delete(database, sample_data):
+    user1, user2, certification = sample_data
+
+    add_to_learning_list(database, user1.id, certification.id)
+    record = get_learning_records(database, user1.id)[0]
+
+    success, message = remove_from_learning_list(
+        database, user2.id, record.id
+    )
+
+    assert success is False
+    assert "not found" in message.lower()
+    assert len(get_learning_records(database, user1.id)) == 1
+
+
+def test_reject_invalid_status(database, sample_data):
+    user1, _, certification = sample_data
+
+    add_to_learning_list(database, user1.id, certification.id)
+    record = get_learning_records(database, user1.id)[0]
+
+    success, _ = update_learning_status(
+        database, user1.id, record.id, "Invalid"
+    )
+
+    assert success is False
+    assert record.status == "Pending"
+
+
+def test_reject_non_numeric_progress(database, sample_data):
+    user1, _, certification = sample_data
+
+    add_to_learning_list(database, user1.id, certification.id)
+    record = get_learning_records(database, user1.id)[0]
+
+    success, _ = update_learning_progress(
+        database, user1.id, record.id, "invalid"
+    )
+
+    assert success is False
+    assert record.progress_percentage == 0
+
+
+def test_reject_boolean_progress(database, sample_data):
+    user1, _, certification = sample_data
+
+    add_to_learning_list(database, user1.id, certification.id)
+    record = get_learning_records(database, user1.id)[0]
+
+    success, _ = update_learning_progress(
+        database, user1.id, record.id, True
+    )
+
+    assert success is False
+    assert record.progress_percentage == 0

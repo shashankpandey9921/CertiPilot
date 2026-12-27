@@ -18,18 +18,24 @@ def validate_email(email: str) -> bool:
     return bool(re.fullmatch(pattern, email.strip()))
 
 
+
 def register_user(
     database: Session,
     full_name: str,
     email: str,
     password: str
 ):
-    """Register a new student account."""
+    """Register a new student account safely."""
 
-    if not full_name or len(full_name.strip()) < 2:
+    if not isinstance(full_name, str):
         return False, "Please enter a valid full name."
 
-    if len(full_name.strip()) > 150:
+    normalized_name = full_name.strip()
+
+    if len(normalized_name) < 2:
+        return False, "Please enter a valid full name."
+
+    if len(normalized_name) > 150:
         return False, "Name cannot exceed 150 characters."
 
     if not validate_email(email):
@@ -54,7 +60,7 @@ def register_user(
 
     try:
         new_user = User(
-            full_name=full_name.strip(),
+            full_name=normalized_name,
             email=normalized_email,
             password_hash=hash_password(password)
         )
@@ -68,7 +74,6 @@ def register_user(
     except Exception:
         database.rollback()
         return False, "Registration failed. Please try again."
-
 
 def login_user(database: Session, email: str, password: str):
     """Authenticate a student."""

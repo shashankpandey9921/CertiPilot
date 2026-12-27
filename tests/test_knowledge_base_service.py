@@ -259,3 +259,42 @@ def test_reject_empty_content(database, sample_user):
 
     assert success is False
     assert "content" in message.lower()
+
+def test_student_cannot_create_independently_verified_document(
+    database, sample_user, mock_embeddings
+):
+    success, message = store_knowledge_document(
+        database=database,
+        title="Unverified Notes",
+        content="Student-provided certification information.",
+        source_type="manual",
+        user_id=sample_user.id,
+        verification_status="independently_verified",
+    )
+
+    assert success is False
+    assert "authorized" in message.lower()
+
+    assert database.query(KnowledgeDocument).count() == 0
+    
+def test_student_cannot_delete_shared_document(
+    database, sample_user, mock_embeddings
+):
+    success, result = store_knowledge_document(
+        database=database,
+        title="Shared Reference",
+        content="Shared certification reference material.",
+        source_type="manual",
+        user_id=None,
+    )
+
+    assert success is True
+
+    deleted, message = delete_knowledge_document(
+        database,
+        result["document_id"],
+        sample_user.id,
+    )
+
+    assert deleted is False
+    assert database.query(KnowledgeDocument).count() == 1

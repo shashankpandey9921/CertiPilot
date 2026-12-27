@@ -106,6 +106,21 @@ def _validate_pdf(file_bytes):
     if not file_bytes.startswith(b"%PDF-"):
         raise ValueError("Only valid PDF certificate files are accepted.")
 
+    import pymupdf
+
+    try:
+        document = pymupdf.open(stream=file_bytes, filetype="pdf")
+
+        if document.is_encrypted or document.page_count == 0:
+            raise ValueError("Invalid or unsupported PDF certificate.")
+
+        document.close()
+
+    except ValueError:
+        raise
+
+    except Exception as exc:
+        raise ValueError("Invalid or corrupted PDF certificate.") from exc
 
 def _get_owned_learning_record(database, user_id, record_id):
     return (
