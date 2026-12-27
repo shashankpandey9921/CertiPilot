@@ -14,3 +14,6 @@ uploads/*
 .idea/
 .DS_Store
 Thumbs.db
+# Private student certificate uploads
+data/certificates/
+data/test_certificates/

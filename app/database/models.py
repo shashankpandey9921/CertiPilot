@@ -89,20 +89,40 @@ class Certificate(Base):
     __tablename__ = "certificates"
 
     id = Column(Integer, primary_key=True, index=True)
-    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
-    user_certification_id = Column(
-        Integer, ForeignKey("user_certifications.id"), nullable=False
+
+    user_id = Column(
+        Integer,
+        ForeignKey("users.id"),
+        nullable=False
     )
+
+    user_certification_id = Column(
+        Integer,
+        ForeignKey("user_certifications.id"),
+        nullable=False
+    )
+
+    title = Column(String(255), nullable=False)
+    issuer = Column(String(255), nullable=False)
+    issue_date = Column(DateTime(timezone=True))
+    credential_id = Column(String(255))
+
     file_path = Column(Text, nullable=False)
     verification_url = Column(Text)
+
     uploaded_at = Column(
         DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc)
     )
 
-    user = relationship("User", back_populates="certificates")
+    user = relationship(
+        "User",
+        back_populates="certificates"
+    )
+
     user_certification = relationship(
-        "UserCertification", back_populates="certificates"
+        "UserCertification",
+        back_populates="certificates"
     )
 
 class KnowledgeDocument(Base):
@@ -182,4 +202,3 @@ class KnowledgeChunk(Base):
         "KnowledgeDocument",
         back_populates="chunks"
     )
-    
