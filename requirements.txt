@@ -1,0 +1,14 @@
+streamlit
+pandas
+numpy
+sqlalchemy
+PyMuPDF
+python-dotenv
+pydantic
+passlib
+bcrypt
+python-multipart
+email-validator
+requests
+beautifulsoup4
+pytest
