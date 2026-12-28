@@ -1,502 +1,359 @@
 
+from pathlib import Path
+from html import escape
+
 import streamlit as st
 
 from app.auth_ui import render_auth
 from app.pages.catalogue import render_catalogue
 from app.pages.link_analyzer_page import render_link_analyzer
-from app.database.db import SessionLocal
-from app.services.certification_service import get_all_certifications
-# --------------------------------------------------
-# PAGE CONFIGURATION
-# --------------------------------------------------
+from app.pages.my_learning import render_my_learning
 
-st.set_page_config(
-    page_title="CertiPilot AI",
-    page_icon="🎓",
-    layout="wide",
-    initial_sidebar_state="expanded"
+from app.pages.advanced_workspace import (
+    render_overview,
+    render_ai_assistant,
+    render_knowledge_search,
+    render_certificate_vault,
+    render_settings,
+)
+
+from app.services.conversation_service import (
+    create_conversation,
+    get_conversation_history,
+    send_message,
 )
 
 
-# --------------------------------------------------
-# CUSTOM DESIGN
-# --------------------------------------------------
+# ==========================================================
+# CONFIGURATION
+# ==========================================================
 
-st.markdown("""
-<style>
+st.set_page_config(
+    page_title="CertiPilot AI | Learning Intelligence",
+    page_icon="🎓",
+    layout="wide",
+    initial_sidebar_state="expanded",
+)
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+BASE_DIR = Path(__file__).parent
+CSS_PATH = BASE_DIR / "assets" / "style.css"
 
-html, body, [class*="css"] {
-    font-family: 'Inter', sans-serif;
-}
-
-.stApp {
-    background:
-        radial-gradient(circle at 10% 5%, #172c54 0%, transparent 35%),
-        radial-gradient(circle at 90% 90%, #24194b 0%, transparent 35%),
-        #080f1e;
-    color: #e8eefc;
-}
-
-header[data-testid="stHeader"] {
-    background: transparent;
-}
-
-section[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #101c34, #0b1325);
-    border-right: 1px solid #263956;
-}
-
-section[data-testid="stSidebar"] * {
-    color: #e8eefc;
-}
-
-.main-title {
-    font-size: 38px;
-    font-weight: 800;
-    color: #ffffff;
-    margin-bottom: 5px;
-}
-
-.subtitle {
-    color: #a9b9d4;
-    font-size: 15px;
-    margin-bottom: 28px;
-}
-
-.hero {
-    background: linear-gradient(120deg, #142c55, #30205c);
-    border: 1px solid #395b91;
-    border-radius: 18px;
-    padding: 30px;
-    margin-bottom: 25px;
-}
-
-.hero h2 {
-    color: white;
-    font-size: 27px;
-    margin-bottom: 10px;
-}
-
-.hero p {
-    color: #d0dcf2;
-    font-size: 15px;
-}
-
-.stat-card {
-    background: linear-gradient(145deg, #172844, #101a2d);
-    border: 1px solid #2b4164;
-    border-radius: 15px;
-    padding: 22px;
-    min-height: 125px;
-}
-
-.stat-label {
-    color: #aabbd5;
-    font-size: 13px;
-}
-
-.stat-value {
-    color: #ffffff;
-    font-size: 29px;
-    font-weight: 800;
-    margin-top: 12px;
-}
-
-.section-heading {
-    font-size: 22px;
-    font-weight: 700;
-    color: white;
-    margin-top: 28px;
-    margin-bottom: 15px;
-}
-
-.feature-card {
-    background: #111e33;
-    border: 1px solid #2b4164;
-    border-radius: 15px;
-    padding: 20px;
-    min-height: 150px;
-}
-
-.feature-card h4 {
-    color: #ffffff;
-    font-size: 17px;
-}
-
-.feature-card p {
-    color: #aabbd5;
-    font-size: 13px;
-}
-
-.brand {
-    font-size: 23px;
-    font-weight: 800;
-    color: #ffffff;
-    padding: 10px 0 20px 0;
-}
-
-.brand span {
-    color: #69a5ff;
-}
-
-.stButton > button {
-    border-radius: 9px;
-    border: 1px solid #416da8;
-    background: linear-gradient(90deg, #2865b9, #6346bd);
-    color: white;
-    font-weight: 600;
-    padding: 9px 15px;
-}
-
-.stButton > button:hover {
-    border-color: #83b5ff;
-    color: white;
-    background: linear-gradient(90deg, #3478d5, #7558d6);
-}
-
-div[data-testid="stMetric"] {
-    background: #14233b;
-    border: 1px solid #2b4164;
-    padding: 15px;
-    border-radius: 12px;
-}
-
-footer {
-    visibility: hidden;
-}
-
-</style>
-""", unsafe_allow_html=True)
+if CSS_PATH.exists():
+    st.html(
+        f"<style>{CSS_PATH.read_text(encoding='utf-8')}</style>"
+    )
 
 
-# --------------------------------------------------
+# ==========================================================
 # AUTHENTICATION
-# --------------------------------------------------
+# ==========================================================
 
 if not st.session_state.get("authenticated", False):
     render_auth()
     st.stop()
 
 
-# --------------------------------------------------
+# ==========================================================
+# NAVIGATION
+# ==========================================================
+
+PAGES = {
+    "Overview": {
+        "icon": "⌂",
+        "description": "Your personal learning command center.",
+        "function": render_overview,
+    },
+    "Discover Certifications": {
+        "icon": "✧",
+        "description": "Discover certifications and opportunities.",
+        "function": render_catalogue,
+    },
+    "Certification Analyzer": {
+        "icon": "⌕",
+        "description": "Analyze certification links and information.",
+        "function": render_link_analyzer,
+    },
+    "My Learning": {
+        "icon": "◈",
+        "description": "Track your learning journey and progress.",
+        "function": render_my_learning,
+    },
+    "AI Learning Assistant": {
+        "icon": "✳",
+        "description": "Your personal AI-powered learning workspace.",
+        "function": render_ai_assistant,
+    },
+    "Knowledge Search": {
+        "icon": "⌘",
+        "description": "Search your learning documents.",
+        "function": render_knowledge_search,
+    },
+    "Certificate Vault": {
+        "icon": "◇",
+        "description": "Your certificates and achievements.",
+        "function": render_certificate_vault,
+    },
+    "Settings": {
+        "icon": "⚙",
+        "description": "Manage your account and preferences.",
+        "function": render_settings,
+    },
+}
+
+
+# ==========================================================
+# USER DETAILS
+# ==========================================================
+
+user_name = str(
+    st.session_state.get("user_name", "Learner")
+)
+
+user_initial = escape(
+    user_name.strip()[:1].upper() or "L"
+)
+
+safe_user_name = escape(user_name)
+
+
+# ==========================================================
 # SIDEBAR
-# --------------------------------------------------
+# ==========================================================
 
 with st.sidebar:
 
-    st.markdown(
-        '<div class="brand">🎓 CertiPilot <span>AI</span></div>',
-        unsafe_allow_html=True
-    )
+    st.html("""
+        <div class="brand-container">
+            <div class="brand-logo">C</div>
+            <div>
+                <div class="brand-name">
+                    CertiPilot<span>.</span>
+                </div>
+                <div class="brand-subtitle">
+                    LEARNING INTELLIGENCE
+                </div>
+            </div>
+        </div>
 
-    st.caption("YOUR CERTIFICATION COMPANION")
-
-    st.divider()
-
-    st.write(
-        f"Welcome, **{st.session_state.get('user_name', 'Student')}**"
-    )
-
-    st.divider()
+        <div class="sidebar-section-label">
+            YOUR WORKSPACE
+        </div>
+    """)
 
     selected_page = st.radio(
-        "NAVIGATION",
-        [
-            "Dashboard",
-            "Discover Certifications",
-            "Analyze Certification Link",
-            "Upload PDF",
-            "My Learning",
-            "AI Assistant",
-            "Certificate Vault",
-            "Settings"
-        ],
-        label_visibility="visible"
+        "Navigation",
+        list(PAGES.keys()),
+        format_func=lambda name: (
+            f"{PAGES[name]['icon']}   {name}"
+        ),
+        key="certipilot_navigation",
+        label_visibility="collapsed",
     )
 
-    st.divider()
+    st.html("""
+        <div class="sidebar-promo">
+            <div class="promo-icon">✦</div>
+            <div class="promo-title">
+                Your learning space
+            </div>
+            <div class="promo-description">
+                Discover opportunities, learn with AI
+                and organize your achievements.
+            </div>
+        </div>
+    """)
 
-    st.caption("ACCOUNT")
+    st.html(f"""
+        <div class="profile-card">
+            <div class="profile-avatar">{user_initial}</div>
+            <div class="profile-info">
+                <div class="profile-name">{safe_user_name}</div>
+                <div class="profile-status">
+                    <span class="status-dot"></span>
+                    Active learner
+                </div>
+            </div>
+        </div>
+    """)
 
-    if st.button("🚪 Logout", use_container_width=True):
-
-        for key in ["authenticated", "user_id", "user_name"]:
-            st.session_state.pop(key, None)
+    if st.button(
+        "Sign out",
+        key="sidebar_signout",
+        use_container_width=True,
+    ):
+        for key in list(st.session_state.keys()):
+            del st.session_state[key]
 
         st.rerun()
 
-    st.caption("CertiPilot AI | Development Version")
 
+# ==========================================================
+# TOP HEADER
+# ==========================================================
 
-# --------------------------------------------------
-# DASHBOARD HEADER
-# --------------------------------------------------
+page_info = PAGES[selected_page]
 
-st.markdown(
-    '<div class="main-title">CertiPilot AI</div>',
-    unsafe_allow_html=True
-)
+st.html(f"""
+    <div class="top-header">
+        <div>
+            <div class="top-eyebrow">
+                CERTIPILOT AI / WORKSPACE
+            </div>
 
-st.markdown(
-    '<div class="subtitle">Your intelligent certification and learning workspace.</div>',
-    unsafe_allow_html=True
-)
+            <div class="top-page-title">
+                {escape(selected_page)}
+            </div>
 
+            <div class="top-page-description">
+                {escape(page_info["description"])}
+            </div>
+        </div>
 
-# --------------------------------------------------
-# DASHBOARD HOME
-# --------------------------------------------------
+        <div class="top-header-right">
+            <div class="system-status">
+                <span class="status-dot"></span>
+                SYSTEM ACTIVE
+            </div>
 
-if selected_page == "Dashboard":
-
-    student_name = st.session_state.get("user_name", "Student")
-
-    st.markdown(f"""
-    <div class="hero">
-        <h2>Welcome back, {student_name}! 👋</h2>
-        <p>
-            Discover valuable certifications, organize your learning,
-            and track your professional development in one place.
-        </p>
+            <div class="top-profile">
+                {user_initial}
+            </div>
+        </div>
     </div>
-    """, unsafe_allow_html=True)
-
-    col1, col2, col3, col4 = st.columns(4)
-
-    with col1:
-    database = SessionLocal()
-
-    try:
-        total_certifications = len(
-            get_all_certifications(database)
-        )
-    finally:
-        database.close()
-
-    st.markdown(f"""
-    <div class="stat-card">
-        <div class="stat-label">Certifications in Catalogue</div>
-        <div class="stat-value">{total_certifications}</div>
-    </div>
-    """, unsafe_allow_html=True)
-
-    with col2:
-        st.markdown("""
-        <div class="stat-card">
-            <div class="stat-label">In Progress</div>
-            <div class="stat-value">0</div>
-        </div>
-        """, unsafe_allow_html=True)
-
-    with col3:
-        st.markdown("""
-        <div class="stat-card">
-            <div class="stat-label">Completed</div>
-            <div class="stat-value">0</div>
-        </div>
-        """, unsafe_allow_html=True)
-
-    with col4:
-        st.markdown("""
-        <div class="stat-card">
-            <div class="stat-label">Certificates Stored</div>
-            <div class="stat-value">0</div>
-        </div>
-        """, unsafe_allow_html=True)
-
-    st.markdown(
-        '<div class="section-heading">Explore Your Workspace</div>',
-        unsafe_allow_html=True
-    )
-
-    col1, col2 = st.columns(2)
-
-    with col1:
-        st.markdown("""
-        <div class="feature-card">
-            <h4>🔎 Discover Certifications</h4>
-            <p>
-                Explore certification opportunities in Data Science,
-                AI, Machine Learning and other technology domains.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
-
-        st.write("")
-
-        st.markdown("""
-        <div class="feature-card">
-            <h4>📚 My Learning</h4>
-            <p>
-                Organize your learning journey and monitor
-                your certification progress.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
-
-    with col2:
-        st.markdown("""
-        <div class="feature-card">
-            <h4>📄 PDF Intelligence</h4>
-            <p>
-                Upload certification documents and extract
-                relevant information and links.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
-
-        st.write("")
-
-        st.markdown("""
-        <div class="feature-card">
-            <h4>🤖 AI Learning Assistant</h4>
-            <p>
-                Get explanations, study guidance and
-                practice questions for your learning.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
+""")
 
 
-# --------------------------------------------------
-# DISCOVER CERTIFICATIONS
-# --------------------------------------------------
+# ==========================================================
+# PAGE CONTENT
+# ==========================================================
 
-elif selected_page == "Discover Certifications":
-
-    render_catalogue()
+PAGES[selected_page]["function"]()
 
 
-# --------------------------------------------------
-# ANALYZE CERTIFICATION LINK
-# --------------------------------------------------
+# ==========================================================
+# FLOATING AI CHATBOT
+# ==========================================================
 
-elif selected_page == "Analyze Certification Link":
+def render_floating_chat():
 
-    render_link_analyzer()
+    user_id = st.session_state.get("user_id")
 
+    if (
+        not isinstance(user_id, int)
+        or isinstance(user_id, bool)
+        or user_id <= 0
+    ):
+        return
 
-# --------------------------------------------------
-# PDF UPLOAD
-# --------------------------------------------------
-
-elif selected_page == "Upload PDF":
-
-    st.subheader("📄 Certification PDF Intelligence")
-
-    st.write(
-        "Upload a PDF containing certification information. "
-        "CertiPilot AI will later extract and organize relevant links."
-    )
-
-    uploaded_file = st.file_uploader(
-        "Upload your PDF",
-        type=["pdf"]
-    )
-
-    if uploaded_file:
-        st.success(f"Selected file: {uploaded_file.name}")
-
-        st.info(
-            "PDF processing and certification-link extraction "
-            "will be connected in the next development stage."
+    if "floating_chat_id" not in st.session_state:
+        st.session_state["floating_chat_id"] = (
+            create_conversation(user_id)
         )
 
+    with st.popover(
+        "✦",
+        help="Chat with CertiPilot AI",
+    ):
 
-# --------------------------------------------------
-# MY LEARNING
-# --------------------------------------------------
+        st.html("""
+            <div class="floating-chat-header">
+                <div class="floating-chat-avatar">✦</div>
 
-elif selected_page == "My Learning":
+                <div>
+                    <div class="floating-chat-name">
+                        CertiPilot AI
+                    </div>
 
-    st.subheader("📚 My Learning")
+                    <div class="floating-chat-online">
+                        <span></span>
+                        Your learning assistant
+                    </div>
+                </div>
+            </div>
+        """)
 
-    st.write(
-        "Manage your certification progress and learning activities."
-    )
+        conversation_id = st.session_state["floating_chat_id"]
 
-    st.info(
-        "Your enrolled certifications and progress tracking "
-        "will appear here once connected to the database."
-    )
-
-
-# --------------------------------------------------
-# AI ASSISTANT
-# --------------------------------------------------
-
-elif selected_page == "AI Assistant":
-
-    st.subheader("🤖 CertiPilot AI Assistant")
-
-    st.write(
-        "Your learning assistant for certification-related questions."
-    )
-
-    question = st.text_area(
-        "Ask your question",
-        placeholder="Example: Explain the difference between supervised and unsupervised learning..."
-    )
-
-    if st.button("Submit Question"):
-
-        if question.strip():
-            st.info(
-                "The AI response engine will be connected in a later stage. "
-                "Your question has not been sent to an external AI service."
+        try:
+            history = get_conversation_history(
+                user_id,
+                conversation_id,
             )
-        else:
-            st.warning("Please enter a question first.")
+
+        except ValueError:
+            conversation_id = create_conversation(user_id)
+            st.session_state["floating_chat_id"] = conversation_id
+            history = []
+
+        chat_box = st.container(height=300)
+
+        with chat_box:
+
+            if not history:
+                st.markdown(
+                    """
+                    **Hello! Welcome to CertiPilot AI.**
+
+                    I can help you with:
+
+                    - Python, SQL and AI/ML
+                    - Certification recommendations
+                    - Study plans and revision
+                    - Learning and career questions
+                    """
+                )
+
+            for message in history:
+                with st.chat_message(message["role"]):
+                    st.markdown(message["content"])
+
+        with st.form(
+            "certipilot_floating_chat_form",
+            clear_on_submit=True,
+        ):
+
+            question = st.text_input(
+                "Your message",
+                placeholder="Ask your learning question...",
+                label_visibility="collapsed",
+                max_chars=10000,
+            )
+
+            submitted = st.form_submit_button(
+                "Send message  ➤",
+                use_container_width=True,
+            )
+
+        if submitted and question.strip():
+
+            try:
+                with st.spinner("CertiPilot AI is thinking..."):
+
+                    send_message(
+                        user_id=user_id,
+                        conversation_id=conversation_id,
+                        message=question.strip(),
+                    )
+
+                st.rerun()
+
+            except Exception:
+                st.error(
+                    "The assistant could not respond. "
+                    "Please try again."
+                )
 
 
-# --------------------------------------------------
-# CERTIFICATE VAULT
-# --------------------------------------------------
-
-elif selected_page == "Certificate Vault":
-
-    st.subheader("🏆 Certificate Vault")
-
-    st.write(
-        "A private space for storing your earned certificates "
-        "and their issuer verification links."
-    )
-
-    st.info(
-        "Certificate upload, private storage and ownership checks "
-        "will be implemented in the next stage."
-    )
+render_floating_chat()
 
 
-# --------------------------------------------------
-# SETTINGS
-# --------------------------------------------------
-
-elif selected_page == "Settings":
-
-    st.subheader("⚙️ Account Settings")
-
-    st.write("Your account information")
-
-    st.text_input(
-        "Full name",
-        value=st.session_state.get("user_name", ""),
-        disabled=True
-    )
-
-    st.caption(
-        "Account editing and security settings will be added later."
-    )
-
-
-# --------------------------------------------------
+# ==========================================================
 # FOOTER
-# --------------------------------------------------
+# ==========================================================
 
-st.divider()
-
-st.caption(
-    "CertiPilot AI | Your learning journey, intelligently organized."
-)
+st.html("""
+    <div class="app-footer">
+        <span>CERTIPILOT AI</span>
+        <span>LEARNING INTELLIGENCE PLATFORM</span>
+    </div>
+""")

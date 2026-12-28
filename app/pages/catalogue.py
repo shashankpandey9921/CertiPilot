@@ -6,15 +6,26 @@ from app.services.certification_service import (
     get_all_certifications,
     search_certifications,
 )
+from app.services.learning_service import add_to_learning_list
 
 
 def render_catalogue():
 
-    st.title("🔎 Discover Certifications")
+    if st.session_state.get("certification_added"):
+        st.success("✓ Certification added successfully to My Learning!")
+        del st.session_state["certification_added"]
+
+    st.title("Discover Certifications")
 
     st.caption(
         "Explore certification opportunities and find your next learning goal."
     )
+
+    user_id = st.session_state.get("user_id")
+
+    if not isinstance(user_id, int) or isinstance(user_id, bool):
+        st.error("Please log in again to continue.")
+        return
 
     database = SessionLocal()
 
@@ -25,7 +36,6 @@ def render_catalogue():
             st.info("No certifications are available yet.")
             return
 
-        # Search and filters
         col1, col2 = st.columns([2, 1])
 
         with col1:
@@ -57,37 +67,60 @@ def render_catalogue():
         )
 
         st.divider()
-
         st.write(f"**{len(results)} certifications found**")
 
         if not results:
             st.warning("No matching certifications found.")
             return
 
-        # Certification cards
         for certification in results:
 
             with st.container(border=True):
 
                 st.subheader(certification.title)
+                st.caption(f"Provider: {certification.provider}")
 
-                st.caption(f"🏢 {certification.provider}")
-
-                st.write(certification.description or "Description unavailable.")
+                st.write(
+                    certification.description
+                    or "Description unavailable."
+                )
 
                 col1, col2 = st.columns(2)
 
                 with col1:
                     st.write(
-                        f"⏱️ Duration: "
+                        f"Duration: "
                         f"{certification.estimated_duration or 'Not specified'}"
                     )
 
                 with col2:
                     st.write(
-                        f"💰 Cost: "
+                        f"Cost: "
                         f"{certification.cost_information or 'Not specified'}"
                     )
+
+                if st.button(
+                    "Add to My Learning",
+                    key=f"add_cert_{certification.id}",
+                    use_container_width=True
+                ):
+                    try:
+                        add_to_learning_list(
+                            database,
+                            user_id,
+                            certification.id
+                        )
+
+                        st.success("✓ Certification added successfully to My Learning!")
+
+                    except ValueError as error:
+                        st.warning(str(error))
+
+                    except Exception:
+                        st.error(
+                            "Unable to add this certification. "
+                            "Please try again."
+                        )
 
                 with st.expander("View certification details"):
 

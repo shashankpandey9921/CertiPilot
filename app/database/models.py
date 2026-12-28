@@ -10,6 +10,7 @@ from sqlalchemy import (
     DateTime,
     ForeignKey,
     UniqueConstraint,
+    Boolean,
 )
 from sqlalchemy.orm import relationship
 
@@ -23,15 +24,21 @@ class User(Base):
     full_name = Column(String(150), nullable=False)
     email = Column(String(255), unique=True, index=True, nullable=False)
     password_hash = Column(String(255), nullable=False)
+
     created_at = Column(
         DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc)
     )
 
     learning_records = relationship(
-        "UserCertification", back_populates="user"
+        "UserCertification",
+        back_populates="user"
     )
-    certificates = relationship("Certificate", back_populates="user")
+
+    certificates = relationship(
+        "Certificate",
+        back_populates="user"
+    )
 
 
 class Certification(Base):
@@ -45,13 +52,15 @@ class Certification(Base):
     eligibility = Column(Text)
     estimated_duration = Column(String(100))
     cost_information = Column(String(255))
+
     created_at = Column(
         DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc)
     )
 
     student_records = relationship(
-        "UserCertification", back_populates="certification"
+        "UserCertification",
+        back_populates="certification"
     )
 
 
@@ -59,13 +68,23 @@ class UserCertification(Base):
     __tablename__ = "user_certifications"
 
     id = Column(Integer, primary_key=True, index=True)
-    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
-    certification_id = Column(
-        Integer, ForeignKey("certifications.id"), nullable=False
+
+    user_id = Column(
+        Integer,
+        ForeignKey("users.id"),
+        nullable=False
     )
+
+    certification_id = Column(
+        Integer,
+        ForeignKey("certifications.id"),
+        nullable=False
+    )
+
     status = Column(String(50), default="Pending")
     progress_percentage = Column(Float, default=0.0)
     started_at = Column(DateTime(timezone=True))
+
     updated_at = Column(
         DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc),
@@ -76,12 +95,67 @@ class UserCertification(Base):
         UniqueConstraint("user_id", "certification_id"),
     )
 
-    user = relationship("User", back_populates="learning_records")
-    certification = relationship(
-        "Certification", back_populates="student_records"
+    user = relationship(
+        "User",
+        back_populates="learning_records"
     )
+
+    certification = relationship(
+        "Certification",
+        back_populates="student_records"
+    )
+
     certificates = relationship(
-        "Certificate", back_populates="user_certification"
+        "Certificate",
+        back_populates="user_certification"
+    )
+
+    milestones = relationship(
+        "LearningMilestone",
+        back_populates="learning_record",
+        cascade="all, delete-orphan"
+    )
+
+
+class LearningMilestone(Base):
+    __tablename__ = "learning_milestones"
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    user_certification_id = Column(
+        Integer,
+        ForeignKey("user_certifications.id"),
+        nullable=False,
+        index=True
+    )
+
+    title = Column(String(180), nullable=False)
+    description = Column(Text)
+
+    is_completed = Column(
+        Boolean,
+        default=False,
+        nullable=False
+    )
+
+    completed_at = Column(DateTime(timezone=True))
+
+    created_at = Column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc)
+    )
+
+    __table_args__ = (
+        UniqueConstraint(
+            "user_certification_id",
+            "title",
+            name="uq_learning_milestone"
+        ),
+    )
+
+    learning_record = relationship(
+        "UserCertification",
+        back_populates="milestones"
     )
 
 
@@ -124,6 +198,7 @@ class Certificate(Base):
         "UserCertification",
         back_populates="certificates"
     )
+
 
 class KnowledgeDocument(Base):
     __tablename__ = "knowledge_documents"
@@ -201,4 +276,69 @@ class KnowledgeChunk(Base):
     document = relationship(
         "KnowledgeDocument",
         back_populates="chunks"
+    )
+
+class ChatConversation(Base):
+    __tablename__ = "chat_conversations"
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    conversation_id = Column(
+        String(36),
+        unique=True,
+        nullable=False,
+        index=True
+    )
+
+    user_id = Column(
+        Integer,
+        ForeignKey("users.id"),
+        nullable=False,
+        index=True
+    )
+
+    title = Column(String(255), default="New Conversation")
+
+    created_at = Column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc)
+    )
+
+    updated_at = Column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        onupdate=lambda: datetime.now(timezone.utc)
+    )
+
+    messages = relationship(
+        "ChatMessage",
+        back_populates="conversation",
+        cascade="all, delete-orphan",
+        order_by="ChatMessage.id"
+    )
+
+
+class ChatMessage(Base):
+    __tablename__ = "chat_messages"
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    conversation_db_id = Column(
+        Integer,
+        ForeignKey("chat_conversations.id"),
+        nullable=False,
+        index=True
+    )
+
+    role = Column(String(20), nullable=False)
+    content = Column(Text, nullable=False)
+
+    created_at = Column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc)
+    )
+
+    conversation = relationship(
+        "ChatConversation",
+        back_populates="messages"
     )
