@@ -8,7 +8,9 @@ from app.database.db import initialize_database
 from app.database import models
 
 initialize_database()
+from app.database.seed_certifications import seed_certifications
 
+seed_certifications()
 from app.auth_ui import render_auth
 from app.pages.catalogue import render_catalogue
 from app.pages.link_analyzer_page import render_link_analyzer
