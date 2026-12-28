@@ -4,6 +4,11 @@ from html import escape
 
 import streamlit as st
 
+from app.database.db import initialize_database
+from app.database import models
+
+initialize_database()
+
 from app.auth_ui import render_auth
 from app.pages.catalogue import render_catalogue
 from app.pages.link_analyzer_page import render_link_analyzer
