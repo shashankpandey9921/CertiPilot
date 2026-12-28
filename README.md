@@ -2,104 +2,107 @@
 
 ### AI-Powered Certification and Learning Management Platform
 
-CertiPilot AI is an intelligent certification and learning management platform designed to help users discover professional certifications, analyze learning opportunities, organize their study progress, and manage their certification journey through a centralized workspace.
+CertiPilot AI is an intelligent certification and learning management platform designed to simplify certification discovery, learning organization, study planning, and certificate management.
 
-The platform combines certification management, AI-powered assistance, learning organization, document processing, and progress tracking in one application.
+It brings certification-related resources, AI-assisted learning support, progress tracking, and learning tools together in one centralized application.
 
 ---
 
-## Project Overview
+## 1. Project Overview
 
-Preparing for professional certifications can involve researching multiple platforms, comparing learning paths, organizing study schedules, and managing certificates.
+Preparing for professional certifications often involves researching different platforms, comparing certification opportunities, organizing study schedules, and tracking learning progress.
 
-CertiPilot AI aims to simplify this process by providing an integrated platform where users can manage their certification and learning activities efficiently.
+CertiPilot AI aims to make this process easier through an integrated platform that helps users organize and manage their certification journey.
 
 ### Project Objectives
 
 - Simplify certification discovery and management.
-- Provide AI-powered certification analysis and learning assistance.
-- Organize learning goals and study progress.
-- Manage certificates in a centralized digital vault.
-- Provide an interactive workspace for certification preparation.
-- Improve the overall learning management experience.
+- Provide AI-powered certification analysis.
+- Support personalized learning organization.
+- Track learning progress and activities.
+- Provide an AI-assisted learning experience.
+- Organize study schedules and certification documents.
+- Offer a centralized and interactive learning workspace.
 
 ---
 
-## Key Features
+## 2. Key Features
 
-### 1. User Authentication
+### User Authentication
 - User registration and login.
-- User-specific application access.
 - Database-backed user management.
+- User-specific application access.
 
-### 2. Certification Catalogue
+### Certification Catalogue
 - Browse available certifications.
 - Explore certification information.
-- Organize and discover learning opportunities.
+- Discover learning opportunities.
 
-### 3. AI Certification Analyzer
+### AI Certification Analyzer
 - Analyze certification-related information.
-- Support informed certification decisions.
 - Provide AI-assisted insights.
+- Support certification-related decision-making.
 
-### 4. My Learning
+### My Learning
 - Maintain a personal learning list.
 - Track learning progress.
 - Update learning status.
 - Manage saved learning activities.
 
-### 5. AI Learning Assistant
-- AI-powered learning support.
-- Interactive assistance for certification-related questions.
-- Floating chatbot interface for convenient access.
+### AI Learning Assistant
+- AI-powered learning assistance.
+- Interactive chatbot interface.
+- Support for certification and learning-related questions.
+- Floating chatbot for convenient access.
 
-### 6. Knowledge Search and RAG
-- Retrieve relevant information from available knowledge sources.
-- Support document-based question answering.
-- Use Retrieval-Augmented Generation (RAG) for contextual responses.
+### Knowledge Search and RAG
+- Knowledge retrieval from available sources.
+- Document-based information search.
+- Retrieval-Augmented Generation (RAG) for contextual responses.
 
-### 7. Study Planner
+### Study Planner
 - Organize study activities.
 - Manage learning schedules.
 - Support structured certification preparation.
 
-### 8. Certificate Vault
-- Maintain certification documents.
-- Organize certificate records.
-- Access saved certificate information.
+### Certificate Vault
+- Centralized certificate management.
+- Organize certification records.
+- Maintain certificate information.
 
-### 9. Advanced Workspace
-- Centralized learning workspace.
-- Additional tools for certification preparation.
-- Integrated learning management experience.
+### Advanced Workspace
+- Integrated learning workspace.
+- Additional certification preparation tools.
+- Centralized access to learning activities.
 
-### 10. Interactive Dashboard
+### Interactive Dashboard
 - Centralized application navigation.
-- Overview of learning activities.
 - Access to major application modules.
+- Interactive application interface.
 
 ---
 
-## Technology Stack
+## 3. Technology Stack
 
 | Category | Technologies |
 |---|---|
 | Programming Language | Python |
-| Frontend / Interface | Streamlit |
+| Frontend | Streamlit |
 | Database | SQLite |
 | ORM | SQLAlchemy |
 | AI Integration | LLM-based AI |
 | Knowledge Retrieval | RAG |
 | Document Processing | Python PDF-processing libraries |
-| Testing | Pytest |
-| Version Control | Git and GitHub |
-| Development Environment | VS Code |
+| Testing Framework | Pytest |
+| Version Control | Git |
+| Repository Hosting | GitHub |
+| Development Environment | Visual Studio Code |
 
 ---
 
-## Project Architecture
+## 4. Project Architecture
 
-The project follows a modular structure to separate application pages, database operations, and business logic.
+The application follows a modular structure that separates user interface components, database operations, and application logic.
 
 ```text
 CertiPilotAI/
@@ -108,14 +111,14 @@ CertiPilotAI/
 │   ├── database/
 │   │   └── db.py
 │   │
+│   ├── models/
+│   │
 │   ├── pages/
 │   │   ├── catalogue.py
 │   │   ├── my_learning.py
 │   │   └── advanced_workspace.py
 │   │
-│   ├── services/
-│   │
-│   └── models/
+│   └── services/
 │
 ├── assets/
 │   ├── style.css
@@ -129,11 +132,11 @@ CertiPilotAI/
 └── README.md
 ```
 
-*Note: This is a simplified overview of the project structure.*
+*Note: This is a simplified overview of the project directory.*
 
 ---
 
-## Installation and Setup
+## 5. Installation and Setup
 
 ### Prerequisites
 
@@ -147,7 +150,7 @@ CertiPilotAI/
 git clone https://github.com/shashankpandey9921/CertiPilot.git
 ```
 
-### Step 2: Navigate to the Project
+### Step 2: Navigate to the Project Directory
 
 ```bash
 cd CertiPilot
@@ -179,108 +182,54 @@ pip install -r requirements.txt
 streamlit run dashboard.py
 ```
 
-The application will open in your browser.
+The application will launch in your default web browser.
 
 ---
 
-## Running Tests
+## 6. Running Tests
 
-CertiPilot AI includes automated tests using Pytest.
+CertiPilot AI includes an automated testing suite using Pytest.
 
-Run the complete test suite:
+Run the tests with:
 
 ```bash
 python -m pytest -v
 ```
 
-### Test Results
+### Latest Recorded Test Results
 
-**Latest recorded test result:**
-
-- 318 tests passed.
-- Test framework: Pytest.
-
----
-
-## Project Screenshots
-
-Explore the CertiPilot AI interface and its major application modules.
-
-### Main Dashboard
-
-![CertiPilot AI Dashboard](assets/screenshots/dashboard.png)
-
-### Certification Management
-
-![Certification Catalogue](assets/screenshots/certification-catalogue.png)
-
-![Certification Analyzer](assets/screenshots/certification-analyzer.png)
-
-### Learning Workspace
-
-![My Learning](assets/screenshots/my-learning.png)
-
-![AI Learning Assistant](assets/screenshots/ai-assistant.png)
-
-![Study Planner](assets/screenshots/study-planner.png)
-
-### Certificate Management
-
-![Certificate Vault](assets/screenshots/certificate-vault.png)
-
-### Advanced Workspace
-
-![Advanced Workspace](assets/screenshots/advanced-workspace.png)
+| Metric | Result |
+|---|---:|
+| Tests Passed | 318 |
+| Test Framework | Pytest |
+| Last Recorded Status | All tests passed |
 
 ---
 
-## Security and Data Management
+## 7. Project Screenshots
+
+Explore the CertiPilot AI interface and its application modules.
+
+### Application Interface
+
+![CertiPilot AI - Screenshot 1](assets/screenshots/Screenshot%202026-12-28%20170117.png)
+
+![CertiPilot AI - Screenshot 2](assets/screenshots/Screenshot%202026-12-28%20170144.png)
+
+![CertiPilot AI - Screenshot 3](assets/screenshots/Screenshot%202026-12-28%20170202.png)
+
+![CertiPilot AI - Screenshot 4](assets/screenshots/Screenshot%202026-12-28%20170240.png)
+
+![CertiPilot AI - Screenshot 5](assets/screenshots/Screenshot%202026-12-28%20170300.png)
+
+---
+
+## 8. Security and Data Management
 
 - Database-backed application data management.
 - User authentication functionality.
 - Environment-based configuration for sensitive settings where applicable.
 - Dependency management through `requirements.txt`.
-- Git exclusions for local environment and sensitive configuration files.
+- Git exclusions for local development files and sensitive configuration.
 
-**Important:** Keep API keys and other credentials out of source code and public repositories.
-
----
-
-## Project Status
-
-**Development Status: Core application completed**
-
-The main application modules, learning workspace, AI-assisted features, database integration, interface, and automated tests have been implemented.
-
-The project is maintained as a portfolio and demonstration application.
-
----
-
-## Future Improvements
-
-Potential future enhancements include:
-
-- Cloud database integration.
-- Additional AI-powered learning recommendations.
-- More certification providers and learning resources.
-- Enhanced analytics and progress reporting.
-- Cloud deployment and scalability improvements.
-- Additional integrations with external learning platforms.
-
----
-
-## Author
-
-**Shashank Pandey**
-
-B.Tech – Computer Science and Engineering
-
-GitHub: [@shashankpandey9921](https://github.com/shashankpandey9921)
-
-LinkedIn: [Shashank Pandey](https://linkedin.com/in/shashank-pandey-6a1807312)
-
----
-
-## License
-
-This project is available for educational and portfolio demonstration purposes. Add a formal open-source license if you intend to permit reuse under specific terms.
+**Security
