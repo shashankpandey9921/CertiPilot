@@ -9,6 +9,21 @@ from app.services.certification_service import (
 from app.services.learning_service import add_to_learning_list
 
 
+def remove_duplicate_certifications(certifications):
+    unique = {}
+
+    for cert in certifications:
+        key = (
+            cert.title.strip().casefold(),
+            cert.provider.strip().casefold()
+        )
+
+        if key not in unique:
+            unique[key] = cert
+
+    return list(unique.values())
+
+
 def render_catalogue():
 
     if st.session_state.get("certification_added"):
@@ -30,7 +45,9 @@ def render_catalogue():
     database = SessionLocal()
 
     try:
-        all_certifications = get_all_certifications(database)
+        all_certifications = remove_duplicate_certifications(
+            get_all_certifications(database)
+        )
 
         if not all_certifications:
             st.info("No certifications are available yet.")
@@ -60,10 +77,12 @@ def render_catalogue():
             else selected_provider
         )
 
-        results = search_certifications(
-            database,
-            keyword=keyword,
-            provider=provider_filter
+        results = remove_duplicate_certifications(
+            search_certifications(
+                database,
+                keyword=keyword,
+                provider=provider_filter
+            )
         )
 
         st.divider()
@@ -111,7 +130,9 @@ def render_catalogue():
                             certification.id
                         )
 
-                        st.success("✓ Certification added successfully to My Learning!")
+                        st.success(
+                            "✓ Certification added successfully to My Learning!"
+                        )
 
                     except ValueError as error:
                         st.warning(str(error))
