@@ -2,9 +2,11 @@
 
 ### AI-Powered Certification Discovery, Learning Management & Productivity Platform
 
-CertiPilot AI is a Python-based intelligent learning platform designed to simplify certification discovery, learning management, study planning, and certificate organization.
+\<p align="center">   \<strong>Discover Certifications • Organize Learning • Track Progress\</strong> \</p>
 
-The platform brings multiple learning-related tools into one centralized workspace. It combines an interactive Streamlit dashboard with AI-assisted learning features, certification analysis, knowledge retrieval, progress tracking, and assessment tools.
+CertiPilot AI is an intelligent learning and certification management platform built with Python and Streamlit. It brings certification discovery, certification analysis, AI-assisted learning, study planning, knowledge retrieval, and certificate management together in one centralized workspace.
+
+The platform aims to simplify the learning journey by providing users with tools to explore certification opportunities, organize their learning activities, monitor progress, and manage their achievements.
 
 ---
 
@@ -21,6 +23,7 @@ The platform brings multiple learning-related tools into one centralized workspa
 - [Running the Application](#running-the-application)
 - [Testing](#testing)
 - [Security and Data Management](#security-and-data-management)
+- [Project Screenshots](#project-screenshots)
 - [Project Status](#project-status)
 - [Future Scope](#future-scope)
 - [Author](#author)
@@ -29,127 +32,171 @@ The platform brings multiple learning-related tools into one centralized workspa
 
 ## Overview
 
-Finding relevant certifications, managing learning activities, organizing study schedules, and keeping track of certificates can become difficult when these activities are spread across different platforms.
+Learning and professional development often involve multiple activities, including discovering certifications, researching learning opportunities, preparing study schedules, tracking progress, and maintaining certificates.
 
-CertiPilot AI aims to bring these activities together in one application.
+Managing these activities separately can make the learning process difficult to organize.
 
-Users can explore certification opportunities, analyze certification information, organize their learning journey, interact with an AI learning assistant, search relevant knowledge, and manage their certificates.
+CertiPilot AI provides a centralized platform that brings these activities together through an interactive dashboard.
 
-The application is built with a modular Python architecture and an interactive Streamlit interface.
+The application combines traditional application functionality with AI-assisted learning capabilities to create an organized learning workspace.
+
+### Project Objectives
+
+- Simplify certification discovery and research.
+- Provide tools for certification information analysis.
+- Organize personal learning activities.
+- Support structured study planning.
+- Provide AI-assisted learning interaction.
+- Enable knowledge retrieval from available resources.
+- Maintain organized certificate records.
+- Provide a centralized learning dashboard.
+
+---
 
 ## Problem Statement
 
-Learners often face several challenges:
+Learners frequently face challenges when managing their professional development:
 
-- Difficulty discovering certifications relevant to their interests.
-- Spending time manually reviewing certification information.
-- Lack of a centralized place to track learning progress.
-- Difficulty organizing study schedules and learning goals.
-- Managing certificates and learning records across multiple locations.
-- Finding relevant learning information efficiently.
+1. Finding relevant certifications across different platforms.
+2. Comparing and understanding certification opportunities.
+3. Organizing learning activities and study schedules.
+4. Maintaining consistent learning progress.
+5. Finding relevant information while studying.
+6. Managing certificates and achievements in one place.
+
+These challenges can make learning management time-consuming and fragmented.
 
 ## Our Solution
 
-CertiPilot AI provides a centralized learning workspace that combines certification discovery, AI-assisted analysis, learning management, study planning, knowledge search, and certificate organization.
+CertiPilot AI addresses these challenges by bringing important learning-related capabilities into one application.
 
-Instead of switching between multiple tools, users can access these capabilities through a single dashboard.
+Through a centralized dashboard, users can explore certification opportunities, analyze information, organize learning records, interact with an AI learning assistant, create study plans, and manage certificate records.
+
+The application follows a modular architecture to keep its major components organized and maintainable.
 
 ---
 
 ## Key Features
 
 ### 1. Certification Catalogue
-- Explore certification opportunities.
-- Browse available certification information.
-- Access certification details through the catalogue.
-- Navigate certification options from a centralized interface.
+
+A centralized area for discovering and exploring certification opportunities.
+
+- Browse certification information.
+- Explore available certification options.
+- Access certification details.
+- Organize certification discovery within one workspace.
 
 ### 2. Certification Analyzer
-- Analyze certification-related information.
+
+Tools for analyzing certification-related information.
+
 - Work with certification links.
-- Make certification research more organized.
-- Access analysis functionality from the dashboard.
+- Analyze certification information.
+- Support more organized certification research.
 
 ### 3. My Learning Workspace
+
+A dedicated workspace for managing learning activities.
+
 - Maintain personal learning records.
 - Track learning progress.
 - Update learning status.
 - View learning statistics.
-- Manage and remove learning records.
+- Remove learning records when required.
 
 ### 4. AI Learning Assistant
-- Interact with an AI-powered learning assistant.
-- Ask learning-related questions.
-- Get assistance while exploring learning topics.
-- Access the assistant through the application interface.
 
-### 5. Knowledge Search and RAG
-- Retrieve relevant information from available knowledge sources.
-- Use retrieval-based context to support AI-assisted responses.
-- Make learning information easier to explore.
+An AI-assisted interface for learning-related interactions.
+
+- Ask learning-related questions.
+- Get assistance with learning topics.
+- Interact through the application's assistant interface.
+- Access the assistant using the floating chatbot interface.
+
+### 5. Knowledge Search and Retrieval
+
+A knowledge retrieval capability designed to make relevant learning information easier to access.
+
+- Retrieve information from available knowledge sources.
+- Support context-based AI interactions.
+- Use retrieval-based techniques to provide relevant information.
 
 ### 6. Study Planner
+
+Tools for organizing learning goals and study activities.
+
 - Create structured study plans.
-- Organize learning objectives.
-- Define daily learning activities.
-- Track planned learning progress.
+- Define learning objectives.
+- Organize daily learning activities.
+- Maintain planned learning tasks.
 
 ### 7. Certificate Vault
-- Maintain an organized collection of certificates.
-- Store and manage certificate records.
-- Keep certification achievements accessible within the platform.
+
+A dedicated area for certificate organization.
+
+- Maintain certificate records.
+- Organize certification achievements.
+- Access stored certificate information through the application.
 
 ### 8. Advanced Workspace
-- Access additional learning tools.
+
+An extended workspace containing additional learning functionality.
+
+- Access advanced learning tools.
 - Work with assessment-related functionality.
-- Use an extended workspace for learning activities.
+- Explore additional learning activities.
 
 ### 9. Interactive Dashboard
-- Centralized application navigation.
-- Dark-themed interface with a professional visual design.
-- Dedicated sections for different learning activities.
+
+A centralized interface for accessing application functionality.
+
+- Dedicated application sections.
+- Dark-themed professional interface.
+- Centralized navigation.
+- Interactive dashboard components.
 - Floating AI assistant interface.
 
 ---
 
 ## Application Modules
 
-| Module | Responsibility |
-|---|---|
-| Dashboard | Main application interface and navigation |
-| Certification Catalogue | Certification discovery and browsing |
-| Certification Analyzer | Certification information analysis |
-| My Learning | Learning records and progress management |
-| Study Planner | Study schedule and learning plans |
-| AI Assistant | AI-supported learning interaction |
-| Knowledge Search | Retrieval-based knowledge access |
-| Certificate Vault | Certificate organization |
-| Advanced Workspace | Additional learning and assessment tools |
-| Database Layer | Application data persistence |
-| Test Suite | Automated application testing |
+| Module                  | Description                               |
+| ----------------------- | ----------------------------------------- |
+| Dashboard               | Main application interface and navigation |
+| Certification Catalogue | Certification discovery and browsing      |
+| Certification Analyzer  | Certification information analysis        |
+| My Learning             | Learning records and progress management  |
+| AI Learning Assistant   | AI-supported learning interaction         |
+| Knowledge Search        | Context-based information retrieval       |
+| Study Planner           | Study planning and learning organization  |
+| Certificate Vault       | Certificate record management             |
+| Advanced Workspace      | Additional learning and assessment tools  |
+| Database Layer          | Persistent application data management    |
+| Test Suite              | Automated application testing             |
 
 ---
 
 ## Technology Stack
 
-| Technology | Purpose |
-|---|---|
-| Python | Core application development |
-| Streamlit | Interactive web application interface |
-| SQLAlchemy | Database ORM and data management |
-| SQLite / configured database | Persistent application data |
-| AI / LLM Integration | AI-assisted learning functionality |
-| RAG | Context-based knowledge retrieval |
-| PDF Processing Libraries | Document and certificate-related processing |
-| Pytest | Automated testing |
-| Git | Version control |
-| GitHub | Source code management |
+| Technology                   | Purpose                               |
+| ---------------------------- | ------------------------------------- |
+| Python                       | Core application development          |
+| Streamlit                    | Interactive web application interface |
+| SQLAlchemy                   | Database ORM and data management      |
+| SQLite / configured database | Persistent data storage               |
+| AI / LLM Integration         | AI-assisted learning functionality    |
+| RAG                          | Context-based knowledge retrieval     |
+| PDF Processing Libraries     | Document processing functionality     |
+| Pytest                       | Automated testing                     |
+| Git                          | Version control                       |
+| GitHub                       | Source code hosting and collaboration |
 
 ---
 
 ## Project Architecture
 
-The application follows a modular structure to separate interface components, database operations, and business logic.
+CertiPilot AI uses a modular structure to separate application pages, database functionality, reusable services, and user interface assets.
 
 ```text
 CertiPilotAI/
@@ -158,7 +205,7 @@ CertiPilotAI/
 │   ├── database/
 │   │   ├── models.py
 │   │   ├── db.py
-│   │   └── migrations and database utilities
+│   │   └── database utilities
 │   │
 │   ├── pages/
 │   │   ├── catalogue.py
@@ -173,27 +220,29 @@ CertiPilotAI/
 │   └── style.css
 │
 ├── tests/
-│   └── Automated test modules
+│   └── automated test modules
 │
 ├── dashboard.py
 ├── requirements.txt
 └── README.md
 ```
 
-*Note: This is a simplified representation of the main project components, not an exhaustive file listing.*
+*Note: This is a simplified representation of the main project components. The repository may contain additional modules and supporting files.*
 
 ---
 
 ## Installation and Setup
 
-Follow these steps to run CertiPilot AI on a Windows machine.
+Follow these instructions to run CertiPilot AI locally on Windows.
 
 ### Prerequisites
 
-- Python 3.11 or compatible version
-- Git
-- pip
-- A Windows terminal or PowerShell
+Make sure the following tools are installed:
+
+- Python 3.11 or a compatible version.
+- Git.
+- pip.
+- Windows PowerShell or another terminal.
 
 ### Step 1: Clone the Repository
 
@@ -201,7 +250,7 @@ Follow these steps to run CertiPilot AI on a Windows machine.
 git clone https://github.com/shashankpandey9921/CertiPilot.git
 ```
 
-### Step 2: Navigate to the Project
+### Step 2: Navigate to the Project Directory
 
 ```bash
 cd CertiPilot
@@ -213,7 +262,9 @@ cd CertiPilot
 python -m venv .venv
 ```
 
-### Step 4: Activate the Environment
+### Step 4: Activate the Virtual Environment
+
+For Windows PowerShell:
 
 ```powershell
 .venv\Scripts\Activate.ps1
@@ -225,65 +276,108 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-### Step 6: Run the Application
+### Step 6: Start the Application
+
+Continue to the next section to launch the dashboard.
+
+---
+
+## Running the Application
+
+After installing the dependencies and activating the virtual environment, execute:
 
 ```bash
 streamlit run dashboard.py
 ```
 
-The application should open in your default browser.
+Streamlit will display a local application URL in the terminal.
+
+Open that URL in your browser to access the CertiPilot AI dashboard.
 
 ---
 
 ## Testing
 
-CertiPilot AI includes an automated test suite to validate application functionality.
+CertiPilot AI includes an automated test suite using Pytest.
 
-**Latest recorded test result: 318 tests passed.**
-
-Run the test suite using:
+### Run All Tests
 
 ```bash
 python -m pytest -v
 ```
 
-The tests help verify application behavior and reduce regressions during development.
+### Recorded Test Results
+
+\<details>
+\<summary>\<strong>Latest recorded test result\</strong>\</summary>
+
+**318 tests passed.**
+
+The test suite completed successfully during the project's development and validation process.
+
+\</details>
+
+Automated testing helps validate application behavior and identify regressions during development.
 
 ---
 
 ## Security and Data Management
 
-The application uses a database layer for persistent application records.
+Security and data management are important considerations when working with an application that maintains user records and application configuration.
 
-Security considerations for running the project:
+Recommended practices:
 
 - Keep API keys and credentials outside publicly committed source files.
-- Do not upload private user information or database files to a public repository.
-- Use environment variables or an appropriate local configuration for secrets.
-- Review database and application configuration before deployment.
+- Store sensitive configuration in environment variables or an appropriate local configuration.
+- Do not upload private user information to a public repository.
+- Keep local database files and private certificate uploads out of public commits.
+- Review application configuration before deploying the application.
+- Use appropriate access controls when handling personal information.
+
+---
+
+## Project Screenshots
+
+Screenshots of the application can be added here to demonstrate its interface and major functionality.
+
+Suggested screenshots:
+
+1. Main dashboard.
+2. Certification catalogue.
+3. Certification analyzer.
+4. My Learning workspace.
+5. AI Learning Assistant.
+6. Study Planner.
+7. Certificate Vault.
+8. Advanced Workspace.
+
+*Screenshots will be added in a future documentation update.*
 
 ---
 
 ## Project Status
 
-**Development status: Core development completed.**
+**Status: Core Development Completed**
 
-The current project includes its main dashboard, certification tools, learning workspace, AI-assisted functionality, database integration, and automated tests.
+The current version includes the primary dashboard, certification-related tools, learning management functionality, AI-assisted learning features, database integration, and automated testing.
 
-The current version is designed for local execution. Docker configuration and public cloud deployment are outside the scope of this version.
+The application is currently intended for local execution.
+
+Docker packaging and public cloud deployment are not included in this version.
 
 ---
 
 ## Future Scope
 
-Potential improvements include:
+Potential future improvements include:
 
 - Docker-based application packaging.
 - Cloud deployment and production hosting.
-- Enhanced user analytics and learning recommendations.
+- Enhanced learning analytics.
 - Additional certification data integrations.
-- Expanded AI-powered personalization.
-- More comprehensive application monitoring.
+- Improved AI-powered learning recommendations.
+- Expanded assessment functionality.
+- Application monitoring and performance improvements.
 
 ---
 
@@ -293,10 +387,13 @@ Potential improvements include:
 
 B.Tech – Computer Science and Engineering
 
-GitHub: [shashankpandey9921](https://github.com/shashankpandey9921)
+GitHub: [@shashankpandey9921](https://github.com/shashankpandey9921)
 
-Repository: [CertiPilot AI](https://github.com/shashankpandey9921/CertiPilot)
+Project Repository: [CertiPilot AI](https://github.com/shashankpandey9921/CertiPilot)
 
 ---
 
-*CertiPilot AI — One workspace for discovering certifications, organizing learning, and managing progress.*
+\<p align="center">
+&#x20; \<strong>CertiPilot AI\</strong>\<br>
+&#x20; One workspace for discovering certifications, organizing learning, and managing progress.
+\</p>
